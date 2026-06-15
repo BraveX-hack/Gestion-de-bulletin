@@ -1,0 +1,92 @@
+/* ============================================================
+   MODIFIER_ETUDIANT.CSS
+   ============================================================ */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: var(--bg);
+    background-image: radial-gradient(var(--border) 1px, transparent 0);
+    background-size: 22px 22px;
+}
+
+/* Le formulaire principal */
+body > form {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Faux header via ::before */
+body > form::before {
+    content: 'Modifier l\'étudiant';
+    display: block;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1.5rem 2rem;
+    letter-spacing: 0.01em;
+}
+
+/* Inputs dans le form */
+body > form input[type="hidden"] { display: none; }
+
+body > form input[type="text"],
+body > form input[type="email"],
+body > form input[type="file"] {
+    display: block;
+    margin: 0 2rem 1rem;
+    width: calc(100% - 4rem);
+}
+
+/* Photo preview */
+body > form img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+    margin: 0.5rem 2rem 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Bouton submit */
+body > form button[type="submit"] {
+    display: block;
+    width: calc(100% - 4rem);
+    margin: 0.5rem 2rem 2rem;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: var(--radius);
+}
+
+body > form button[type="submit"]:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+    body { padding: 1rem 0.75rem; align-items: stretch; }
+    body > form { max-width: 100%; }
+    body > form input[type="text"],
+    body > form input[type="email"],
+    body > form input[type="file"],
+    body > form button[type="submit"] {
+        margin-left: 1.2rem;
+        margin-right: 1.2rem;
+        width: calc(100% - 2.4rem);
+    }
+}

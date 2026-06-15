@@ -1,0 +1,77 @@
+/* ============================================================
+   LISTE.CSS
+   ============================================================ */
+
+body { padding: 0; }
+
+/* Wrapper autour du contenu principal (après la nav) */
+body > table,
+body > p {
+    max-width: 1000px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    display: block;
+}
+
+/* Cibler le contenu principal entre nav et fin de body */
+body > link + link + * { /* après les deux <link> */ }
+
+/* On wrappe visuellement via body padding */
+body {
+    padding-bottom: 3rem;
+}
+
+/* Le tableau de liste */
+table {
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+/* Titre de page implicite — on l'ajoute via ::before sur le body */
+body::before {
+    content: 'Liste des étudiants';
+    display: block;
+    max-width: 1000px;
+    margin: 2rem auto 1rem;
+    padding: 0 1.5rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+table td img {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-light);
+}
+
+table td a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition), transform var(--transition);
+    margin: 0 3px;
+}
+
+table td a:has(.fa-pen-to-square) {
+    background: #eff6ff;
+}
+table td a:has(.fa-pen-to-square):hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+table td a:has(.fa-trash) {
+    background: #fef2f2;
+}
+table td a:has(.fa-trash):hover {
+    background: #fee2e2;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    table { display: block; overflow-x: auto; min-width: 560px; margin: 1.5rem 0.75rem; }
+    body::before { margin: 1.5rem 0.75rem 0.75rem; }
+}

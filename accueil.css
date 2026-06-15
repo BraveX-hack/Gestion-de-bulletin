@@ -1,0 +1,156 @@
+/* ============================================================
+   ACCUEIL.CSS — cible la structure HTML réelle
+   ============================================================ */
+
+/* ── Section 1 (nav wrapper) ─────────────────────────────── */
+.accueil-section1 {
+    background: linear-gradient(135deg, #1a1208 0%, #2d1f08 100%);
+}
+
+/* ── Section 2 : présentation ───────────────────────────── */
+body > section:nth-of-type(2) {
+    max-width: 860px;
+    margin: 3rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+body > section:nth-of-type(2) h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2rem;
+    line-height: 1.3;
+}
+
+body > section:nth-of-type(2) h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+.presentation1,
+.presentation2,
+.presentation3 {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+
+.presentation1 p,
+.presentation2 p,
+.presentation3 p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.8;
+}
+
+/* ── Boutons de navigation rapide ───────────────────────── */
+.btn-liste,
+.btn-formulaire,
+.btn-bulletin {
+    margin: 2.5rem 0.5rem 0;
+    display: inline-flex;
+    padding: 13px 32px;
+    font-size: 0.92rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: none;
+    transition: all 0.22s ease;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow);
+}
+
+.btn-liste {
+    background: linear-gradient(135deg, var(--primary) 0%, #b8962a 100%);
+    color: #1a1208;
+}
+.btn-liste:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(212,175,55,0.4);
+}
+
+.btn-formulaire {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff;
+}
+.btn-formulaire:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(153,101,21,0.35);
+}
+
+.btn-bulletin {
+    background: #fff;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    box-shadow: var(--shadow-sm);
+}
+.btn-bulletin:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(153,101,21,0.15);
+}
+
+/* ── Centrage des boutons ────────────────────────────────── */
+body > .btn-liste,
+body > .btn-formulaire,
+body > .btn-bulletin {
+    display: none; /* cachés individuellement */
+}
+
+body > section:nth-of-type(2) + .btn-liste,
+body > section:nth-of-type(2) ~ .btn-liste,
+body > section:nth-of-type(2) ~ .btn-formulaire,
+body > section:nth-of-type(2) ~ .btn-bulletin {
+    display: inline-flex;
+}
+
+/* Wrapper simulé via flexbox sur le parent direct */
+.btn-liste + .btn-formulaire,
+.btn-formulaire + .btn-bulletin {
+    margin-left: 0.5rem;
+}
+
+/* Centrage via text-align sur body */
+body {
+    text-align: center;
+}
+
+body > section,
+body > table,
+body > .liste,
+body > .footer,
+.liste *,
+.affichage,
+.affichage * {
+    text-align: left;
+}
+
+/* ── Section liste ───────────────────────────────────────── */
+.liste {
+    max-width: 960px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+}
+
+/* ── Section footer ──────────────────────────────────────── */
+.footer { margin-top: 3rem; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+    body > section:nth-of-type(2) { padding: 0 1rem; }
+    body > section:nth-of-type(2) h1 { font-size: 1.4rem; }
+    .liste { padding: 0 0.75rem; }
+    .btn-liste, .btn-formulaire, .btn-bulletin { width: 100%; margin: 0.4rem 0; display: block; }
+}

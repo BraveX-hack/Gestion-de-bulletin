@@ -1,0 +1,156 @@
+/* ============================================================
+   BULLETIN.CSS
+   ============================================================ */
+
+body { padding-bottom: 3rem; }
+
+.bulletin {
+    max-width: 860px;
+    margin: 2.5rem auto;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* ── En-tête ─────────────────────────────────────────────── */
+.header {
+    background: linear-gradient(135deg, #c5a059 0%, #8b6914 100%);
+    padding: 2.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    border-bottom: 4px solid var(--primary);
+}
+
+.header img.photo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.35);
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.header img.qr {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    padding: 5px;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.etudiant-info h2 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.etudiant-info p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.87rem;
+    margin: 6px 0;
+    line-height: 1.5;
+}
+
+.etudiant-info p strong {
+    color: rgba(255,255,255,0.95);
+    font-weight: 600;
+}
+
+/* ── Tableau des notes ───────────────────────────────────── */
+#tableau-notes {
+    margin: 2rem 2.5rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+#tableau-notes th {
+    background: #f8f4ec;
+    color: var(--accent);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--primary-light);
+    border-right: 1px solid var(--border);
+    font-weight: 700;
+}
+
+#tableau-notes td {
+    text-align: center;
+    font-size: 0.88rem;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+}
+
+#tableau-notes td:last-child,
+#tableau-notes th:last-child { border-right: none; }
+
+.ue-cell {
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+}
+
+.moy-ec, .moy-ue {
+    font-weight: 700;
+    color: var(--primary);
+    background: #fefdf8;
+}
+
+.moyenne-generale td {
+    background: #f8f4ec;
+    font-weight: 700;
+    color: var(--accent);
+    border-top: 2px solid var(--primary);
+}
+
+/* ── Bouton imprimer ─────────────────────────────────────── */
+.btn-print {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 2.5rem;
+    padding: 11px 32px;
+    font-size: 0.95rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-print:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(153,101,21,0.3);
+}
+
+/* ── Impression ──────────────────────────────────────────── */
+@media print {
+    nav, .btn-print { display: none !important; }
+    body { background: #fff; }
+    .bulletin { box-shadow: none; border: 1px solid #ddd; margin: 0; border-radius: 0; }
+    .header { background: #1a1208 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+    .bulletin { margin: 1rem 0.75rem; border-radius: var(--radius); }
+    .header { flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1rem; }
+    #tableau-notes { margin: 1.5rem 1rem; display: block; overflow-x: auto; }
+    .btn-print { margin-bottom: 1.5rem; }
+}

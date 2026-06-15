@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="formulaire.css">
+</head>
+<body>
+    <section class="formulaire">
+        <form class="form" action="traitement.php" method="post" enctype="multipart/form-data">
+            <h1 class="form-title">Formulaire de contact</h1>
+
+                <div class="form-nom">
+                    <label for="nom">Nom :</label>
+                    <input type="text" id="nom" name="nom">
+                </div>
+                <div class="form-prenom">
+                    <label for="prenom">Prenom :</label>
+                    <input type="text" id="prenom" name="prenom">
+                </div>
+                <div>
+                    <label for="date_naissance">Date de naissance :</label>
+                    <input type="date" id="date_naissance" name="date_naissance">
+                </div>
+                <div class="form-email">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-telephone">
+                    <label for="telephone">Telephone :</label>
+                    <input type="tel" id="telephone" name="telephone">
+                </div>
+                <div class="form-photo">
+                    <label for="photo">PHOTO :</label>
+                    <input type="file" id="photo" name="photo">
+                </div>
+                <button type="submit" class="form-btn" id="form-btn">Soumettre</button>
+        </form>
+    </section>
+</body>
+</html>

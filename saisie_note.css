@@ -1,0 +1,104 @@
+/* ============================================================
+   SAISIE_NOTE.CSS
+   ============================================================ */
+
+body { padding-bottom: 3rem; }
+
+/* Chaque bloc étudiant = .note-affichage */
+.note-affichage {
+    max-width: 960px;
+    margin: 2rem auto;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* En-tête avec infos étudiant + QR */
+.head-table {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 1.4rem 2rem;
+    background: linear-gradient(135deg, #2d1f08 0%, #1a1208 100%);
+    border-bottom: 3px solid var(--primary);
+}
+
+.etudiant-info {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.88rem;
+    line-height: 2;
+}
+
+.etudiant-info strong { color: #fff; }
+
+.qr-code img {
+    border-radius: var(--radius-sm);
+    border: 2px solid rgba(255,255,255,0.2);
+    background: #fff;
+    padding: 4px;
+}
+
+/* Zone du tableau de notes */
+.note-table {
+    padding: 1.5rem 2rem;
+}
+
+.note-table table {
+    box-shadow: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.note-table input[type="number"] {
+    width: 70px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+/* Boutons sous chaque section */
+.note-affichage > button[type="submit"],
+.note-affichage > a > button {
+    display: inline-flex;
+    margin: 0 2rem 1.5rem;
+}
+
+.note-affichage > a > button {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    margin-left: 0.5rem;
+}
+
+.note-affichage > a > button:hover {
+    background: var(--accent-light);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Le form intérieur (table_notes.php) */
+.note-affichage form button[type="submit"] {
+    margin: 0 2rem 1.5rem;
+}
+
+/* Liens vers bulletin */
+.note-affichage > a {
+    display: inline-block;
+    margin: 0 2rem 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .note-affichage { margin: 1.2rem 0.75rem; border-radius: var(--radius); }
+    .head-table { flex-direction: column; align-items: flex-start; padding: 1.2rem; }
+    .note-table { padding: 1rem; overflow-x: auto; }
+    .note-table table { min-width: 540px; }
+    .note-affichage > button,
+    .note-affichage form button[type="submit"],
+    .note-affichage > a { margin: 0 1rem 1rem; }
+}

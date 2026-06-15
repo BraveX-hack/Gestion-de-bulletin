@@ -1,0 +1,139 @@
+/* ============================================================
+   PRESENTATION.CSS
+   ============================================================ */
+
+/* ── Titre de page ───────────────────────────────────────── */
+body > h1 {
+    max-width: 960px;
+    margin: 2.5rem auto 1.2rem;
+    padding: 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+body > h1::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin-top: 0.5rem;
+}
+
+/* ── Centrage des cartes ─────────────────────────────────── */
+section.affichage {
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    box-sizing: border-box;
+}
+
+.affichage {
+    display: grid !important;
+    grid-template-columns: 56px 1fr 1fr 1.6fr 56px auto;
+    text-align: left;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    padding: 0.85rem 1.2rem;
+    margin-bottom: 8px;
+    transition: box-shadow var(--transition), border-color var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.affichage:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--primary-light);
+    background: #fffef9;
+}
+
+.aff-id {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.aff-nom {
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--text);
+}
+
+.aff-prenom {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.aff-email {
+    color: var(--accent);
+    font-size: 0.83rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.aff-photo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-light);
+    display: block;
+}
+
+.aff-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.aff-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition), transform var(--transition);
+}
+
+.aff-actions a:first-child {
+    background: #eff6ff;
+    color: #2563eb;
+}
+.aff-actions a:first-child:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+.aff-actions a:last-child {
+    background: #fef2f2;
+    color: #dc2626;
+}
+.aff-actions a:last-child:hover {
+    background: #fee2e2;
+    transform: translateY(-2px);
+}
+.aff-actions a i { font-size: 14px; }
+
+@media (max-width: 700px) {
+    .affichage {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 1rem;
+    }
+    .aff-actions { align-self: flex-end; }
+}
